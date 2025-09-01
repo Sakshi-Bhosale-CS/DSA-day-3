@@ -1,26 +1,24 @@
-#include<iostream>
+#include <iostream>
 using namespace std;
 
-int main()
-{
-    int n;
-    cin>>n;
-    int rev = 0;
-    int rem,og = n;
+int main() {
+    int n, og, rev = 0, digit;
 
-    while(n!=0)
-    {
-        rem = n % 10;
-        rev = (rev * 10) + rem;
-        n /= 10;
+    cout << "Enter a number: ";
+    cin >> n;
+
+    og = n;  // store original number
+
+    while (n != 0) {
+        digit = n % 10;         // get last digit
+        rev = rev * 10 + digit; // build reverse number
+        n = n / 10;             // remove last digit
     }
 
-    if(og == rev)
-        cout<<og<<" is a palindrome";
-    
-
+    if (og == rev)
+        cout << og << " is a palindrome";
     else
-        cout<<og<<" is not a palindrome";
+        cout << og << " is not a palindrome";
 
-    return 0 ;
+    return 0;
 }
